@@ -4,6 +4,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0d0814" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Kashi%3A%20Sanatan%20Open%20World%22%2C%22short_name%22%3A%22Kashi%203D%22%2C%22display%22%3A%22fullscreen%22%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%230d0814%22%2C%22theme_color%22%3A%22%230d0814%22%2C%22start_url%22%3A%22.%2F%22%7D" />
 <title>KASHI: SANATAN OPEN WORLD — MAX CINEMA EDITION</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
@@ -180,7 +184,40 @@
     position: absolute; inset: 0; z-index: 150;
     background: rgba(8, 5, 12, 0.74); backdrop-filter: blur(6px);
     display: flex; align-items: center; justify-content: center;
-    padding: 12px; pointer-events: auto;
+    padding: 8px; pointer-events: auto;
+  }
+  .kui-modal-card {
+    width: min(520px, 94%); max-height: 92%;
+    background: linear-gradient(180deg, #21132b, #140b1b);
+    border: 1px solid rgba(255, 198, 102, 0.55); border-radius: 14px;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.75);
+  }
+  .kui-modal-header {
+    padding: 7px 12px; border-bottom: 1px solid rgba(255, 198, 102, 0.22);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(34, 20, 44, 0.96); flex-shrink: 0;
+  }
+  .kui-modal-header h2 { font-size: 12px; font-weight: 800; color: #ffd479; letter-spacing: 0.4px; }
+  .kui-modal-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    -webkit-overflow-scrolling: touch; touch-action: pan-y;
+    padding: 8px 12px; font-size: 10.5px; line-height: 1.38; color: #f3e4cb;
+  }
+  .kui-modal-body p { margin-bottom: 4px; }
+  .kui-record-box {
+    background: rgba(255, 198, 102, 0.12); border: 1px solid rgba(255, 198, 102, 0.36);
+    border-radius: 8px; padding: 5px 8px; margin-bottom: 6px; font-size: 10px; color: #ffe7b3;
+  }
+  .kui-modal-footer {
+    padding: 7px 12px; border-top: 1px solid rgba(255, 198, 102, 0.22);
+    background: rgba(26, 15, 34, 0.96); flex-shrink: 0;
+    display: flex; justify-content: flex-end; gap: 8px;
+  }
+  .kui-primary-btn {
+    background: linear-gradient(135deg, #ffb347, #ff6b35); color: #1c0b03; border: none; border-radius: 9px;
+    padding: 8px 16px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255, 120, 40, 0.45);
   }
   .kui-modal-card {
     width: min(510px, 92%); max-height: 86%;
@@ -314,20 +351,17 @@ window.__loadThreeCdn(0);
       <div class="kui-modal-card">
         <div class="kui-modal-header">
           <h2>🕉 KASHI: SANATAN OPEN WORLD</h2>
-          <button id="btn-start-top" class="kui-primary-btn" type="button">▶ START</button>
+          <button id="btn-start-top" class="kui-primary-btn" type="button">▶ START GAME</button>
         </div>
         <div class="kui-modal-body">
           <div id="kui-start-record" class="kui-record-box">🏆 Best Record: 0 Punya • Highest Stage: 1 • Rakshasas Slain: 0</div>
-          <p><strong>Twin-City Sacred Open World: Varanasi (Kashi Ghat) &amp; Ayodhya (Saryu Ghat)</strong></p>
-          <p>• <strong>Stage 1:</strong> Walk the stepped Ghats and light <strong>5 of 10 Shrines</strong> using <strong>🔥 Deep</strong> or <strong>🙏 Namaste</strong>.</p>
-          <p>• <strong>Stage 2:</strong> Perform <strong>2 Sandhya Aartis</strong> (<strong>🪔 Aarti</strong>) waving the glowing 5-flame brass Panch-Aarti Thali.</p>
-          <p>• <strong>Stage 3:</strong> Defeat <strong>Jalasura</strong> Rakshas alongside bronze-armoured Ghat Guards—chain <strong>3 Talwar hits</strong> for <strong>🔥 Rudra Tejas!</strong></p>
-          <p>• <strong>Stage 4:</strong> Light all <strong>10/10 Shrines</strong>, take a holy <strong>🌊 Ganga Snan</strong> on the river steps, row a canopy boat to Ayodhya Ghat (<strong>Kalanemi</strong>), and offer <strong>🙏 Puja</strong> at Kashi Vishwanath Mandir.</p>
-          <p>• <strong>Stage 5:</strong> Approach Bhagwan Shiv &amp; Mata Parvati under the golden <strong>Divya Tejas Aura</strong> for <strong>🕉 Maha Darshan</strong> &amp; the Yatra Finale Scorecard.</p>
-          <p><em>Controls:</em> Left thumb Joystick (or WASD), 1-finger drag on scene to orbit 360°, 2-finger pinch to zoom.</p>
+          <p><strong>Varanasi (Kashi Ghat) &amp; Ayodhya (Saryu Ghat) • Complete 5-Stage Yatra</strong></p>
+          <p>• <strong>Stage 1–2:</strong> Light <strong>5/10 Shrines</strong> (<strong>🔥 Deep</strong> / <strong>🙏 Namaste</strong>) &amp; perform <strong>2 Sandhya Aartis</strong> (<strong>🪔 Aarti</strong>).</p>
+          <p>• <strong>Stage 3–4:</strong> Vanquish <strong>Jalasura &amp; Kalanemi</strong> (3x <strong>⚔️ Talwar</strong> = <strong>🔥 Rudra Tejas</strong>), take <strong>🌊 Ganga Snan</strong>, row canopy boats, &amp; offer <strong>🙏 Puja</strong> at Mandir.</p>
+          <p>• <strong>Stage 5:</strong> Receive <strong>🕉 Shiv-Parvati Maha Darshan</strong> Ashirwad &amp; Yatra Finale Scorecard.</p>
         </div>
         <div class="kui-modal-footer">
-          <button id="btn-start" class="kui-primary-btn" type="button">▶ START GAME</button>
+          <button id="btn-start" class="kui-primary-btn" type="button" style="width:100%;">▶ PLAY NOW — START YATRA</button>
         </div>
       </div>
     </div>
@@ -2396,49 +2430,4 @@ window.addEventListener('error', function(e) {
       if (!ambientStarted && audioCtx) {
         ambientStarted = true;
         const bufSize = audioCtx.sampleRate * 2;
-        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-        const data = buf.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0;
-        for (let i = 0; i < bufSize; i++) {
-          const white = Math.random() * 2 - 1;
-          b0 = 0.997 * b0 + white * 0.029;
-          b1 = 0.985 * b1 + white * 0.032;
-          b2 = 0.950 * b2 + white * 0.048;
-          data[i] = (b0 + b1 + b2) * 0.25;
-        }
-        const src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        src.loop = true;
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 340;
-        ambientGain = audioCtx.createGain();
-        ambientGain.gain.value = 0.045;
-        src.connect(filter);
-        filter.connect(ambientGain);
-        ambientGain.connect(audioCtx.destination);
-        src.start();
-      }
-      return audioCtx;
-    } catch (_) { return null; }
-  }
-
-  function playBellSound(freq) {
-    freq = freq || 720;
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    [1, 2.02, 2.98].forEach(function(mult, idx) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq * mult, now);
-      gain.gain.setValueAtTime(0.18 / (idx + 1), now);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.9);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 1.95);
-    });
-  }
-
-  function playShankhSound(baseFreq) {
-    baseFreq = baseFr
+    
